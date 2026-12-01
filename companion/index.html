@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1"> <meta name="robots" content="noindex">
+  <title>TelTail: Calm backup when your front desk is run off its feet.</title>
+  <meta name="description" content="TelTail is smart overflow and after-hours reception, built by a practicing Australian vet for independent clinics.">
+  <link rel="icon" href="../_shared/brand/icon-256.png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="../_shared/vendor/gsap.min.js" defer></script>
+  <script src="../_shared/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="main.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to the content</a>
+
+  
+  <svg class="line" id="line" aria-hidden="true" focusable="false" preserveAspectRatio="none">
+    <path id="line-swoop" d=""></path>
+    <path id="line-run" d=""></path>
+  </svg>
+
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="brand" href="#top" aria-label="TelTail">
+        <img src="../_shared/brand/lockup.svg" alt="TelTail" width="412" height="103">
+      </a>
+      <nav class="nav" aria-label="Page">
+        <a href="#how">How it works</a>
+        <a href="#why">Why TelTail</a>
+        <a href="#questions">Questions</a>
+      </nav>
+      <a class="button" href="#book">Book a call</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <p class="eyebrow">Smart Overflow &amp; After-Hours Reception</p>
+          <h1>Calm backup when your <br class="br-wide">front desk is run off its feet.</h1>
+          <p class="lede">TelTail is smart overflow and after-hours reception, built by a practicing Australian vet for independent clinics.</p>
+          <a class="button" href="#book">Book a call</a>
+          <p class="note">A person takes the call, not the software.</p>
+        </div>
+        <div class="hero-cluster">
+          <div class="hero-loop">
+            <video muted playsinline loop preload="auto" width="600" height="816"
+                   poster="../_shared/mascot/loop-poster-transparent.webp"
+                   aria-label="The TelTail beagle, wearing a headset, looks around and smiles.">
+              <source src="../_shared/mascot/loop-transparent.webm" type="video/webm">
+              <source src="../_shared/mascot/loop-on-offwhite.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="rush-card" id="rush-card">
+            <div class="rush-row"><span class="ring"></span><span class="appt">Vaccination</span><span class="pill">Booked</span></div>
+            <div class="rush-row"><span class="ring"></span><span class="appt">Repeat medication</span><span class="pill">Booked</span></div>
+            <div class="rush-row"><span class="ring"></span><span class="appt">Callback</span><span class="pill">Requested</span></div>
+            <div class="rush-foot"><span class="pill pill-teal">Summary sent</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="journey">
+      <div class="rail" aria-hidden="true">
+        <div class="container">
+          <div class="track">
+            <div class="line-fallback"></div>
+            <div class="traveller" id="traveller" data-pose="standing">
+              <div class="traveller-inner">
+                <img src="../_shared/mascot/standing.webp" data-pose="standing" alt="" width="637" height="783">
+                <img src="../_shared/mascot/receptionist.webp" data-pose="receptionist" alt="" width="626" height="836">
+                <img src="../_shared/mascot/receptionist-3q.webp" data-pose="threequarter" alt="" width="704" height="835">
+                <img src="../_shared/mascot/sitting.webp" data-pose="sitting" alt="" width="554" height="798">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <section class="stop-section rush" id="rush" data-pose="standing">
+        <div class="container stop-grid">
+          <figure class="still"><img src="../_shared/mascot/standing.webp" alt="" width="637" height="783"></figure>
+          <div class="content">
+            <h2>Built for the 8:30 rush</h2>
+            <blockquote class="quote">
+              <p>“You know that 8:30 AM rush when two surgeries are checking in, a dog’s paying at the counter, and three phone lines are ringing out? I built TelTail to catch the calls your team physically can’t get to, both during daytime rushes and after hours.”</p>
+              <footer>The vet who built TelTail</footer>
+            </blockquote>
+          </div>
+        </div>
+      </section>
+
+      <section class="stop-section how" id="how" data-pose="receptionist">
+        <div class="container stop-grid">
+          <figure class="still"><img src="../_shared/mascot/receptionist.webp" alt="" width="626" height="836"></figure>
+          <div class="content">
+            <h2>How it works</h2>
+            <ol class="steps">
+              <li class="step">
+                <span class="badge" aria-hidden="true">1</span>
+                <div>
+                  <h3>Your phones stay as they are</h3>
+                  <p>TelTail works alongside your existing clinic phone line and reception email, with no software integration and no complex hardware.</p>
+                </div>
+              </li>
+              <li class="step">
+                <span class="badge" aria-hidden="true">2</span>
+                <div>
+                  <h3>TelTail follows your clinic’s own rules</h3>
+                  <p>It answers calmly and follows your clinic’s exact rules for emergencies, repeat scripts, and callback requests.</p>
+                </div>
+              </li>
+              <li class="step">
+                <span class="badge" aria-hidden="true">3</span>
+                <div>
+                  <h3>Reception gets a clean summary</h3>
+                  <p>It sends a clean summary straight to reception.</p>
+                </div>
+              </li>
+            </ol>
+            <p class="caption">TelTail is software, not a person. It answers the calls your team can’t get to.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="stop-section why" id="why" data-pose="threequarter">
+        <div class="container stop-grid">
+          <figure class="still"><img src="../_shared/mascot/receptionist-3q.webp" alt="" width="704" height="835"></figure>
+          <div class="content">
+            <h2>Why TelTail</h2>
+            <div class="pillars">
+              <article class="pillar">
+                <h3>Frontline Relief, Not Replacement</h3>
+                <p>Catches daytime overflow calls and after-hours inquiries so your reception team can focus on the clients and patients standing right in front of them.</p>
+              </article>
+              <article class="pillar">
+                <h3>Clinical Calm &amp; Vet-Built Guardrails</h3>
+                <p>Designed by a practicing veterinarian so urgent red flags, end-of-life inquiries, repeat medication rules, and emergency redirects are handled with clinical common sense.</p>
+              </article>
+              <article class="pillar">
+                <h3>Dip Your Toe In, Zero IT Overhaul</h3>
+                <p>Runs cleanly alongside your existing clinic phone line and reception email with no Practice Management Software integration, no complex hardware, and zero lock-in.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="stop-section questions" id="questions" data-pose="sitting">
+        <div class="container stop-grid">
+          <figure class="still"><img src="../_shared/mascot/sitting.webp" alt="" width="554" height="798"></figure>
+          <div class="content">
+            <h2>Questions</h2>
+            <details class="qa">
+              <summary>Is it a person?</summary>
+              <p>No. TelTail is software, not a person. It answers calmly, follows your clinic’s own rules and sends a clean summary to reception.</p>
+            </details>
+            <details class="qa">
+              <summary>When does TelTail answer?</summary>
+              <p>Catches daytime overflow calls and after-hours inquiries so your reception team can focus on the clients and patients standing right in front of them.</p>
+            </details>
+            <details class="qa">
+              <summary>Do we change our phones or software?</summary>
+              <p>No. TelTail works alongside your existing clinic phone line and reception email, with no software integration and no complex hardware. Nothing has to be integrated or replaced.</p>
+            </details>
+            <details class="qa">
+              <summary>Does it replace receptionists?</summary>
+              <p>No. TelTail is backup, not a replacement. It catches daytime overflow calls and after-hours inquiries so your reception team can focus on the clients and patients standing right in front of them.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="stop-section book" id="book" data-pose="standing">
+        <div class="container stop-grid">
+          <figure class="still"><img src="../_shared/mascot/standing.webp" alt="" width="637" height="783"></figure>
+          <div class="content">
+            <h2>Talk to a person about your front desk</h2>
+            <p>Choose a time that suits your clinic.</p>
+            <p>Bring the questions your front desk team has.</p>
+            <a class="button" href="#book">Book a call</a>
+            <p class="note">Built by a vet, for independent clinics. That is why its guardrails cover urgent red flags, end-of-life inquiries, repeat medication rules and emergency redirects.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div></div>
+      <div class="footer-brand">
+        <img src="../_shared/brand/icon-256.png" alt="" width="256" height="256">
+        <span>TelTail</span>
+        <p>By vets, for vets.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

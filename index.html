@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"> <meta name="robots" content="noindex">
+<title>Five concepts for TelTail</title>
+<style>
+@font-face { font-family: 'Plus Jakarta Sans'; src: url('_shared/fonts/PlusJakartaSans-700.woff') format('woff'); font-weight: 700; }
+@font-face { font-family: 'DM Sans'; src: url('_shared/fonts/DMSans-400.woff') format('woff'); font-weight: 400; }
+@font-face { font-family: 'DM Sans'; src: url('_shared/fonts/DMSans-500.woff') format('woff'); font-weight: 500; }
+:root { --navy: #0F2537; --teal: #2E8B8B; --off-white: #F7F9FA; --slate: #4A5568; --ice-teal: #E6F3F3; --mist: #E2E8F0; --white: #FFFFFF; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--off-white); color: var(--navy); font: 400 17px/1.55 'DM Sans', system-ui, sans-serif; }
+.wrap { max-width: 1280px; margin: 0 auto; padding: 0 24px 80px; }
+header { padding: 56px 0 32px; border-bottom: 1px solid var(--mist); }
+header p { max-width: 62ch; color: var(--slate); font-size: 19px; }
+h1 { margin: 0 0 12px; font: 700 44px/1.1 'Plus Jakarta Sans', system-ui, sans-serif; letter-spacing: -0.02em; }
+h2 { margin: 0 0 8px; font: 700 26px/1.2 'Plus Jakarta Sans', system-ui, sans-serif; letter-spacing: -0.015em; }
+h3 { margin: 40px 0 12px; font: 700 22px/1.2 'Plus Jakarta Sans', system-ui, sans-serif; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 24px; margin-top: 32px; }
+.card { display: grid; grid-template-rows: auto 1fr auto; background: var(--white); border: 1px solid var(--mist); border-radius: 8px; overflow: hidden; }
+.card__pic, .card__strip { display: block; }
+.card__pic img { display: block; width: 100%; height: auto; }
+.card__pic--empty { display: grid; place-items: center; height: 225px; background: var(--ice-teal); color: var(--slate); }
+.card__body { padding: 20px 22px 22px; }
+.card__line { margin: 0 0 14px; color: var(--slate); }
+dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; font-size: 15px; }
+dt { color: var(--slate); font-weight: 500; }
+dd { margin: 0; }
+.card__open { display: inline-block; margin-top: 16px; padding: 10px 18px; border-radius: 8px; background: var(--navy); color: var(--white); text-decoration: none; font-weight: 500; }
+.card__open:hover { background: var(--teal); }
+.card__strip { display: grid; justify-items: center; border-top: 1px solid var(--mist); background: var(--ice-teal); }
+.card__strip figure { margin: 0; padding: 16px 0 0; }
+.card__strip img { display: block; margin: 0 auto; height: 420px; width: auto; border: 1px solid var(--mist); }
+.card__strip figcaption { padding: 8px 12px; font-size: 14px; color: var(--slate); }
+a { color: var(--navy); text-decoration-color: var(--teal); text-underline-offset: 3px; }
+ul { padding-left: 22px; color: var(--slate); }
+li { margin: 6px 0; }
+code { font-size: 15px; background: var(--ice-teal); padding: 2px 6px; border-radius: 4px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Five concepts for TelTail</h1>
+    <p>The same words, the same beagle and the same brand colours on five different sites. Each reads "endless image backgrounds" its own way and moves the beagle in a different way. Open one and scroll it: the pictures here are stills.</p>
+  </header>
+  <main>
+    <div class="grid">
+      <article class="card" id="quiet">
+        <a class="card__pic" href="./quiet/"><img src="_thumbs/quiet-hero.jpg" alt="First screen of Quiet" width="720" height="450"></a>
+        <div class="card__body">
+          <h2>Quiet</h2>
+          <p class="card__line">Light, minimal, a lot of air. Type and the beagle carry the warmth.</p>
+          <dl>
+            <dt>Endless background</dt><dd>A field of dots drawn in code that never ends (halftone-field), behind the hero and the booking band.</dd>
+            <dt>The beagle</dt><dd>Five places: the loop in the hero, a still that turns toward the pointer, one that rises and tips at the questions, the booking band, the footer.</dd>
+            <dt>Words</dt><dd>10 short strings not on the signed page: the rush card labels and the answer to the second question.</dd>
+            <dt>Flaws seen</dt><dd>None seen. The second shortest page at both widths (4,260 px at 1440, 5,953 px at 390).</dd>
+          </dl>
+          <a class="card__open" href="./quiet/">Open Quiet</a>
+        </div>
+        <a class="card__strip" href="_thumbs/quiet-page.jpg" target="_blank" rel="noopener"><figure><img src="_thumbs/quiet-page.jpg" alt="The whole Quiet page" loading="lazy"><figcaption>The whole page as one picture: open it full size</figcaption></figure></a>
+      </article>
+      <article class="card" id="companion">
+        <a class="card__pic" href="./companion/"><img src="_thumbs/companion-hero.jpg" alt="First screen of Companion" width="720" height="450"></a>
+        <div class="card__body">
+          <h2>Companion</h2>
+          <p class="card__line">One beagle walks down the page beside a teal line and changes pose at every stop.</p>
+          <dl>
+            <dt>Endless background</dt><dd>One unbroken line from hero to footer, drawn by the scroll.</dd>
+            <dt>The beagle</dt><dd>Six stops: the loop in the hero, then standing, receptionist, three-quarter, sitting and standing again.</dd>
+            <dt>Words</dt><dd>7 short strings not on the signed page: the rush card labels and the video label.</dd>
+            <dt>Flaws seen</dt><dd>Standing appears three times (twice back to back at the booking band and footer).</dd>
+          </dl>
+          <a class="card__open" href="./companion/">Open Companion</a>
+        </div>
+        <a class="card__strip" href="_thumbs/companion-page.jpg" target="_blank" rel="noopener"><figure><img src="_thumbs/companion-page.jpg" alt="The whole Companion page" loading="lazy"><figcaption>The whole page as one picture: open it full size</figcaption></figure></a>
+      </article>
+      <article class="card" id="stream">
+        <a class="card__pic" href="./stream/"><img src="_thumbs/stream-hero.jpg" alt="First screen of Stream" width="720" height="450"></a>
+        <div class="card__body">
+          <h2>Stream</h2>
+          <p class="card__line">An endless plane of beagle pictures behind a navy hero. Playful at the edges, calm in the middle.</p>
+          <dl>
+            <dt>Endless background</dt><dd>An endless stream of pictures (drift-gallery): 36 tiles that drift and wrap in both directions.</dd>
+            <dt>The beagle</dt><dd>Six places: the loop on a tile, a still that rises beside the steps, one that peeks in at the questions, a row of six poses, the booking band, the footer chip.</dd>
+            <dt>Words</dt><dd>10 short strings not on the signed page: the rush card labels, the quote&#x27;s three numbers as card labels, &quot;Call ended&quot;.</dd>
+            <dt>Flaws seen</dt><dd>The strip&#x27;s pause button sits over the passing text; the rush card covers the right half of the hero beagle; the quote&#x27;s numbers (2, 1, 3) are shown large.</dd>
+          </dl>
+          <a class="card__open" href="./stream/">Open Stream</a>
+        </div>
+        <a class="card__strip" href="_thumbs/stream-page.jpg" target="_blank" rel="noopener"><figure><img src="_thumbs/stream-page.jpg" alt="The whole Stream page" loading="lazy"><figcaption>The whole page as one picture: open it full size</figcaption></figure></a>
+      </article>
+      <article class="card" id="depth">
+        <a class="card__pic" href="./depth/"><img src="_thumbs/depth-hero.jpg" alt="First screen of Depth" width="720" height="450"></a>
+        <div class="card__body">
+          <h2>Depth</h2>
+          <p class="card__line">A layered scene that moves with the pointer and the scroll; cards float above it.</p>
+          <dl>
+            <dt>Endless background</dt><dd>A scene with depth (depth-layers): ice-teal shapes, rings, a calendar and a phone outline on layers that shift with the pointer.</dd>
+            <dt>The beagle</dt><dd>Four places, one per section: the three-quarter still on the foreground layer carrying the rush card, a still that rises from behind the last step card, one that tips its head when a question opens, the loop in a floating card on the booking band.</dd>
+            <dt>Words</dt><dd>17 short strings not on the signed page: the rush card labels and its two lines, the step numerals, two alt texts, a &quot;Footer&quot; link.</dd>
+            <dt>Flaws seen</dt><dd>None seen. The second shortest page at 1440 px (5,150 px). The pointer parallax is off at 900 px and under.</dd>
+          </dl>
+          <a class="card__open" href="./depth/">Open Depth</a>
+        </div>
+        <a class="card__strip" href="_thumbs/depth-page.jpg" target="_blank" rel="noopener"><figure><img src="_thumbs/depth-page.jpg" alt="The whole Depth page" loading="lazy"><figcaption>The whole page as one picture: open it full size</figcaption></figure></a>
+      </article>
+      <article class="card" id="ink">
+        <a class="card__pic" href="./ink/"><img src="_thumbs/ink-hero.jpg" alt="First screen of Ink" width="720" height="450"></a>
+        <div class="card__body">
+          <h2>Ink</h2>
+          <p class="card__line">Dark, fluid, confident. The beagle takes a call inside a phone.</p>
+          <dl>
+            <dt>Endless background</dt><dd>A fluid field with no edge (fluid-ink) that curls with the pointer.</dd>
+            <dt>The beagle</dt><dd>Five places: the loop inside the phone, a still that slides up beside the quote, three stacked step cards with a pose each, the footer chip.</dd>
+            <dt>Words</dt><dd>16 short strings not on the signed page: the call card labels, the typed summary, the step numerals, &quot;Call ended&quot;.</dd>
+            <dt>Flaws seen</dt><dd>None seen. A tall gap between the stacked steps and &quot;Why TelTail&quot; is the room the stack needs.</dd>
+          </dl>
+          <a class="card__open" href="./ink/">Open Ink</a>
+        </div>
+        <a class="card__strip" href="_thumbs/ink-page.jpg" target="_blank" rel="noopener"><figure><img src="_thumbs/ink-page.jpg" alt="The whole Ink page" loading="lazy"><figcaption>The whole page as one picture: open it full size</figcaption></figure></a>
+      </article>
+    </div>
+    <h3>What the research found (16 AI product sites, 2026-12-01)</h3>
+    <ul>
+      <li>The hero shows the product doing the job, not a person: a live card of the work beside the headline. Every concept has a "rush card" that plays out three calls.</li>
+      <li>Little motion at load: 9 of 16 sites run 0 to 2 animations. Friendliness comes from colour, shape and copy.</li>
+      <li>A different mascot pose in every section.</li>
+      <li>Pill buttons, panels of 16 to 24 px and hairline borders are the 2026 norm; the brand kit says 8 px radius.</li>
+      <li>What to avoid: purple gradients, stock photos, logo rows, a bar above the hero, "next-gen" and "supercharge".</li>
+    </ul>
+    <h3>Good to know</h3>
+    <ul>
+      <li>All five use the same words. No price, customer, emergency promise or pilot fact appears on any of them.</li>
+      <li>Checked at 1440, 768 and 390 px wide in Chromium: no console error, no failed request, no sideways overflow. Not checked: Firefox, Safari, a real phone.</li>
+    </ul>
+</main>
+</div>
+</body>
+</html>

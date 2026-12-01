@@ -1,0 +1,256 @@
+/* Quiet: an off-white field, navy text, teal for the action and two accents (the dots of the field, the rules).
+   No cards with shadows, no gradients. Every value is a brand token; nothing is hardcoded past the two blends named
+   in the report (the dots' ink and the hover teal). */
+
+@font-face { font-family: "Plus Jakarta Sans"; src: url("../_shared/fonts/PlusJakartaSans-600.woff") format("woff"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Plus Jakarta Sans"; src: url("../_shared/fonts/PlusJakartaSans-700.woff") format("woff"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "DM Sans"; src: url("../_shared/fonts/DMSans-400.woff") format("woff"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "DM Sans"; src: url("../_shared/fonts/DMSans-500.woff") format("woff"); font-weight: 500; font-style: normal; font-display: swap; }
+
+:root {
+  --navy: #0F2537;
+  --teal: #2E8B8B;
+  --off-white: #F7F9FA;
+  --slate: #4A5568;
+  --ice-teal: #E6F3F3;
+  --mist: #E2E8F0;
+  --white: #FFFFFF;
+  --display: "Plus Jakarta Sans", "DM Sans", system-ui, sans-serif;
+  --body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --radius: 8px;
+  --container: 1360px;
+  --gutter: 40px;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --nav-h: 72px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--off-white);
+  color: var(--navy);
+  font: 400 17px/1.6 var(--body);
+  -webkit-font-smoothing: antialiased;
+}
+img, video, svg { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, p, ul, ol, blockquote { margin: 0; }
+ul, ol { padding: 0; }
+:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
+.book :focus-visible { outline-color: var(--navy); }
+
+.container { width: 100%; max-width: var(--container); margin: 0 auto; padding: 0 var(--gutter); }
+
+.skip {
+  position: absolute; left: 16px; top: -200px; z-index: 10;
+  padding: 12px 16px; border-radius: var(--radius);
+  background: var(--navy); color: var(--white); font: 500 15px/1 var(--body);
+}
+.skip:focus { top: 12px; }
+
+/* The one action. White on teal is large text only, so the label is 20 px bold. */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 56px; padding: 0 28px; border-radius: var(--radius);
+  font: 700 20px/1 var(--display); letter-spacing: -.01em; white-space: nowrap;
+  transition: background-color .25s var(--ease), color .25s var(--ease);
+}
+.btn--teal { background: var(--teal); color: var(--white); }
+.btn--teal:hover { background: color-mix(in srgb, var(--teal) 86%, var(--navy)); }
+.btn--white { background: var(--white); color: var(--navy); }
+.btn--white:hover { background: var(--ice-teal); }
+
+/* Nav: one line, under 80 px. On a phone the links go and the action stays. */
+.nav { height: var(--nav-h); display: flex; align-items: center; position: relative; z-index: 2; }
+.nav__row { display: flex; align-items: center; gap: 36px; }
+.nav__home img { height: 30px; width: auto; }
+.nav__links { margin-left: auto; display: flex; gap: 32px; font: 500 16px/1 var(--body); }
+.nav__links a { position: relative; padding: 14px 0; }
+.nav__links a::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 8px; height: 2px; background: var(--teal);
+  transform: scaleX(0); transform-origin: left; transition: transform .3s var(--ease);
+}
+.nav__links a:hover::after, .nav__links a:focus-visible::after { transform: scaleX(1); }
+.nav__cta { min-height: 48px; padding: 0 22px; }
+
+/* Hero. The field is drawn by halftone-field behind everything; the copy sits top-left, the card bottom-middle,
+   the loop bottom-right with its feet on the hero's bottom edge. */
+.hero { position: relative; overflow: hidden; background: var(--off-white); }
+.hero__field, .book__field { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero__grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px 440px;
+  grid-template-rows: minmax(800px, auto);
+  column-gap: 24px;
+  align-items: end;
+}
+.hero__copy { grid-column: 1 / 4; grid-row: 1; align-self: start; padding: 104px 0 48px; }
+.hero__title { font: 700 clamp(38px, 4.4vw + 14px, 60px)/1.04 var(--display); letter-spacing: -.03em; text-wrap: balance; }
+.hero__lede { margin-top: 28px; max-width: 34em; font-size: 20px; line-height: 1.55; color: var(--slate); }
+.hero__action { margin-top: 36px; display: flex; align-items: center; flex-wrap: wrap; gap: 16px 24px; }
+.hero__note { font-size: 16px; color: var(--slate); }
+.hero__video { grid-column: 3; grid-row: 1; justify-self: end; width: 100%; aspect-ratio: 600 / 816; height: auto; }
+@media (min-width: 1280px) {
+  .hero__title { font-size: clamp(60px, 4.45vw, 68px); letter-spacing: -.035em; }
+  .hero__title span { display: block; } /* the two lines, broken where the sentence breaks */
+}
+
+/* The card: hairline border, the kit's radius, no shadow. */
+.card {
+  grid-column: 2; grid-row: 1; align-self: end; margin-bottom: 56px;
+  padding: 20px; background: var(--off-white); border: 1px solid var(--mist); border-radius: var(--radius);
+}
+.card__lines { list-style: none; display: grid; gap: 10px; }
+.line { position: relative; display: flex; align-items: center; gap: 10px; min-height: 28px; }
+.line__dot { flex: none; width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid var(--teal); }
+.line__type { font: 500 15px/1.3 var(--body); color: var(--navy); white-space: nowrap; }
+.line__ring { display: none; position: absolute; left: 18px; font: 400 15px/1.3 var(--body); color: var(--slate); }
+.pill {
+  margin-left: auto; padding: 5px 10px; border-radius: 999px; background: var(--ice-teal); color: var(--navy);
+  font: 500 12.5px/1 var(--body); white-space: nowrap;
+}
+.card__foot {
+  display: flex; align-items: center; gap: 8px; margin-top: 14px; padding-top: 14px;
+  border-top: 1px solid var(--mist); font: 500 14px/1 var(--body); color: var(--slate);
+}
+.card__foot svg { width: 12px; height: 12px; fill: none; stroke: var(--teal); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.line__type, .pill, .card__foot { transition: opacity .5s var(--ease), transform .5s var(--ease); }
+
+/* Script on: the finished state waits until the script answers each line. Script off, or reduced motion: the card
+   is complete from the first paint. */
+.js .card .line__type, .js .card .pill, .js .card .card__foot { opacity: 0; transform: translateY(6px); }
+.js .card .line__ring { display: block; }
+.js .card .line.is-answered .line__ring { display: none; }
+.js .card .line.is-answered .line__type, .js .card .line.is-answered .pill { opacity: 1; transform: none; }
+.js .card .line.is-answered .line__dot { background: var(--teal); }
+.js .card.is-done .card__foot { opacity: 1; transform: none; }
+
+/* Reveals: hidden only with the script on and motion allowed; main.js clears them. */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal] { opacity: 0; }
+}
+
+/* The 8:30 rush: one quotation on an ice-teal band. */
+.rush { background: var(--ice-teal); padding: 128px 0; }
+.rush__label { display: flex; align-items: center; gap: 16px; font: 700 20px/1.2 var(--display); letter-spacing: -.01em; color: var(--teal); }
+.rush__label::before { content: ""; flex: none; width: 32px; height: 2px; background: var(--teal); }
+.rush__quote { margin-top: 40px; max-width: 1040px; }
+.rush__quote p { font: 600 clamp(26px, 2.8vw, 40px)/1.3 var(--display); letter-spacing: -.015em; text-wrap: pretty; }
+.rush__quote footer { margin-top: 32px; font: 500 17px/1.5 var(--body); color: var(--slate); }
+
+.section-title { font: 700 clamp(32px, 3.2vw, 46px)/1.1 var(--display); letter-spacing: -.025em; }
+
+/* How it works: three numbered steps on one ground rule, the three-quarter still at the left end. */
+.how { padding: 128px 0 120px; }
+.how__row { margin-top: 72px; display: grid; grid-template-columns: 300px minmax(0, 1fr); column-gap: 56px; align-items: end; border-bottom: 1px solid var(--mist); }
+.how__mascot { perspective: 900px; }
+.turn { width: 100%; height: auto; transform-origin: 50% 90%; }
+.steps { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding-bottom: 40px; }
+.step { padding-right: 32px; }
+.step + .step { border-left: 1px solid var(--mist); padding-left: 32px; }
+.step__num { display: block; margin-bottom: 24px; font: 700 20px/1 var(--display); letter-spacing: .02em; color: var(--teal); }
+.step h3 { font: 600 24px/1.25 var(--display); letter-spacing: -.01em; }
+.step p { margin-top: 14px; color: var(--slate); }
+
+/* Why TelTail: the three pillars as plain rows divided by thin rules. */
+.why { padding: 0 0 128px; }
+.pillars { list-style: none; margin-top: 64px; }
+.pillar { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 16px 56px; padding: 44px 0; border-top: 1px solid var(--mist); }
+.pillar:last-child { border-bottom: 1px solid var(--mist); }
+.pillar h3 { font: 600 24px/1.25 var(--display); letter-spacing: -.01em; }
+.pillar p { color: var(--slate); max-width: 64ch; }
+
+/* Questions: four pairs that open smoothly (the grid row trick, no script needed). */
+.questions { padding: 0 0 128px; }
+.questions__grid { display: grid; grid-template-columns: 300px minmax(0, 1fr); column-gap: 56px; align-items: end; }
+.questions__mascot img { width: min(100%, 260px); height: auto; transform-origin: 50% 70%; }
+.questions__list .section-title { margin-bottom: 24px; }
+.q { border-top: 1px solid var(--mist); }
+.q:last-child { border-bottom: 1px solid var(--mist); }
+.q summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  padding: 26px 0; cursor: pointer; list-style: none;
+  font: 600 22px/1.3 var(--display); letter-spacing: -.01em;
+}
+.q summary::-webkit-details-marker { display: none; }
+.q__icon { flex: none; width: 20px; height: 20px; fill: none; stroke: var(--teal); stroke-width: 2; stroke-linecap: round; transition: transform .45s var(--ease); }
+.q[open] .q__icon { transform: rotate(45deg); }
+.q__body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s var(--ease); }
+.q__inner { min-height: 0; overflow: hidden; }
+.q__inner p { padding: 0 48px 28px 0; color: var(--slate); max-width: 60ch; }
+.q[open] .q__body { grid-template-rows: 1fr; }
+
+/* The booking band: teal, the field again but quieter, the beagle standing on its bottom edge. White on teal
+   is large text only, so every white line here is 25 px or larger. */
+.book { position: relative; overflow: hidden; background: var(--teal); color: var(--white); }
+.book__grid { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 340px; column-gap: 40px; align-items: end; padding-top: 112px; }
+.book__copy { padding-bottom: 112px; max-width: 760px; }
+.book h2 { font: 700 clamp(32px, 3.2vw, 46px)/1.1 var(--display); letter-spacing: -.025em; max-width: 16ch; text-wrap: balance; }
+.book__notes { display: grid; gap: 6px; margin-top: 32px; font-size: 25px; line-height: 1.35; }
+.book .btn { margin-top: 40px; }
+.book__mascot { width: 100%; height: auto; }
+
+/* Footer: short. The small standing beagle rocks once when the button is hovered. */
+.footer { padding: 56px 0 64px; border-top: 1px solid var(--mist); }
+.footer__grid { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; column-gap: 56px; align-items: end; }
+.footer__brand img { height: 28px; width: auto; }
+.footer__tag { margin-top: 20px; font: 600 16px/1.4 var(--display); }
+.footer__sub { color: var(--slate); font-size: 15px; }
+.footer__label { margin-bottom: 10px; font: 500 14px/1 var(--body); color: var(--slate); }
+.footer__nav { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; font: 500 16px/1.4 var(--body); }
+.footer__nav a { padding: 4px 0; }
+.footer__nav a:hover { color: var(--teal); }
+.footer__action { display: flex; align-items: flex-end; gap: 8px; }
+.rocker { width: 96px; height: auto; transform-origin: 50% 100%; }
+
+/* Tablet and down: the copy first, then the card beside the loop. */
+@media (max-width: 1279px) {
+  .hero__grid {
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 44%);
+    grid-template-rows: auto;
+    grid-template-areas: "copy copy" "card loop";
+    row-gap: 40px;
+  }
+  .hero__copy { grid-area: copy; padding: 64px 0 24px; }
+  .card { grid-area: card; justify-self: end; align-self: end; width: 340px; margin-bottom: 48px; }
+  .hero__video { grid-area: loop; width: min(100%, 440px); }
+}
+
+/* Phone: the links go, the action stays in the header; the card sits under the copy, the loop under the card. */
+@media (max-width: 699px) {
+  :root { --gutter: 24px; --nav-h: 64px; }
+  .nav__row { gap: 16px; }
+  .nav__links { display: none; }
+  .nav__cta { margin-left: auto; min-height: 44px; padding: 0 18px; font-size: 19px; }
+  .nav__home img { height: 26px; }
+  .hero__grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "copy" "card" "loop"; row-gap: 8px; }
+  .hero__copy { padding: 40px 0 32px; }
+  .hero__title span { display: inline; }
+  .hero__lede { font-size: 18px; }
+  .card { width: 100%; justify-self: stretch; margin-bottom: 24px; }
+  .hero__video { width: min(72%, 280px); }
+  .rush { padding: 88px 0; }
+  .how { padding: 88px 0 80px; }
+  .why, .questions { padding-bottom: 88px; }
+  .how__row, .questions__grid { grid-template-columns: minmax(0, 1fr); row-gap: 32px; }
+  .how__mascot { width: 200px; }
+  .steps { grid-template-columns: minmax(0, 1fr); padding-bottom: 24px; }
+  .step, .step + .step { border-left: 0; padding: 28px 0; }
+  .step:first-child { padding-top: 0; }
+  .step + .step { border-top: 1px solid var(--mist); }
+  .pillar { grid-template-columns: minmax(0, 1fr); padding: 32px 0; }
+  .questions__mascot { width: 180px; }
+  .q summary { font-size: 20px; }
+  .book__grid { grid-template-columns: minmax(0, 1fr); padding-top: 80px; row-gap: 24px; }
+  .book__copy { padding-bottom: 0; }
+  .book__mascot { width: 220px; justify-self: end; }
+  .footer__grid { grid-template-columns: minmax(0, 1fr); row-gap: 32px; align-items: start; }
+  .footer__action { justify-self: start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: .01ms !important; }
+}

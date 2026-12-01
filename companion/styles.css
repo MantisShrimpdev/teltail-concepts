@@ -1,0 +1,257 @@
+/* TelTail concept: "Companion". One beagle, one line, warm colour blocks.
+   Brand tokens from the signed kit. Named departures: pill buttons, 16 px panels, hairline borders (no shadow). */
+
+@font-face { font-family: "Plus Jakarta Sans"; src: url("../_shared/fonts/PlusJakartaSans-600.woff") format("woff"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Plus Jakarta Sans"; src: url("../_shared/fonts/PlusJakartaSans-700.woff") format("woff"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "DM Sans"; src: url("../_shared/fonts/DMSans-400.woff") format("woff"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "DM Sans"; src: url("../_shared/fonts/DMSans-500.woff") format("woff"); font-weight: 500; font-style: normal; font-display: swap; }
+
+:root {
+  --navy: #0F2537;
+  --teal: #2E8B8B;
+  --off-white: #F7F9FA;
+  --slate: #4A5568;
+  --ice-teal: #E6F3F3;
+  --mist: #E2E8F0;
+  --white: #FFFFFF;
+  --radius: 8px;
+  --panel: 16px;
+  --hairline: 1px solid var(--mist);
+  --track: 320px;   /* the column the line and the traveller live in */
+  --gap: 40px;
+  --line-x: 36px;  /* the line's x inside the track */
+  --ease: cubic-bezier(.22, .61, .36, 1);
+  --heading: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  position: relative;
+  background: var(--off-white);
+  color: var(--navy);
+  font: 400 18px/1.6 var(--body);
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, p, figure, blockquote { margin: 0; }
+img, video { display: block; max-width: 100%; }
+a { color: inherit; }
+
+.container { width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+
+.skip {
+  position: absolute; left: 16px; top: -80px; z-index: 100;
+  background: var(--navy); color: var(--white); padding: 10px 18px; border-radius: 999px;
+  text-decoration: none; font-weight: 500; transition: top .3s var(--ease);
+}
+.skip:focus { top: 12px; }
+
+/* ---- The one line: an SVG path main.js measures and draws. Without the script the CSS rule in the track stands in. ---- */
+.line { position: absolute; top: 0; left: 0; z-index: 2; pointer-events: none; display: none; overflow: visible; }
+html.has-line .line { display: block; }
+.line path { fill: none; stroke: var(--teal); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---- Header: one line, not sticky ---- */
+.site-header { position: relative; z-index: 10; height: 72px; display: flex; align-items: center; background: var(--off-white); border-bottom: var(--hairline); }
+.header-row { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.brand { display: inline-flex; align-items: center; }
+.brand img { height: 30px; width: auto; }
+.nav { display: flex; align-items: center; gap: 32px; margin-left: auto; }
+.nav a { color: var(--navy); text-decoration: none; font-weight: 500; font-size: 16px; padding: 8px 0; }
+
+/* Pill button: full pill (a 2026 norm, named as a departure). White on teal is large text only, so 19 px bold. */
+.button {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 48px; padding: 0 26px; border-radius: 999px;
+  background: var(--teal); color: var(--white);
+  font: 700 19px/1 var(--heading); text-decoration: none; white-space: nowrap;
+  transition: transform .4s var(--ease), box-shadow .4s var(--ease);
+}
+.button:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(46, 139, 139, .3); }
+.button:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
+.site-header .button { min-height: 44px; padding: 0 22px; font-size: 17px; }
+
+/* ---- Hero: text left, the loop and the rush card right ---- */
+.hero { position: relative; background: var(--off-white); padding: 56px 0 96px; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) 440px; gap: 32px; align-items: center; }
+.eyebrow { color: var(--teal); font: 600 20px/1.3 var(--heading); margin-bottom: 16px; }
+h1 { font: 700 56px/1.1 var(--heading); letter-spacing: -.01em; margin-bottom: 20px; max-width: 14em; }
+.lede { font-size: 20px; line-height: 1.55; color: var(--slate); margin-bottom: 28px; max-width: 34em; }
+.note { margin-top: 12px; color: var(--slate); font-size: 15px; }
+
+.hero-cluster { position: relative; width: 440px; height: 420px; }
+.hero-loop { position: absolute; right: 0; top: 0; width: 280px; }
+.hero-loop video { width: 100%; height: auto; }
+
+.rush-card {
+  position: absolute; left: 0; bottom: 0; z-index: 2; width: 270px;
+  background: var(--white); border: var(--hairline); border-radius: var(--panel);
+  padding: 16px 16px 16px; display: grid; gap: 12px;
+}
+.rush-row { display: grid; grid-template-columns: 14px minmax(0, 1fr) auto; align-items: center; gap: 8px; font-size: 14px; }
+.ring { position: relative; width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--teal); }
+.ring::after { content: ""; position: absolute; inset: 2px; border-radius: 50%; background: var(--teal); transition: transform .5s var(--ease); }
+.appt { font-weight: 500; color: var(--navy); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pill {
+  display: inline-flex; align-items: center; min-height: 26px; padding: 0 10px; border-radius: 999px;
+  background: var(--ice-teal); color: var(--navy); font: 600 13px/1 var(--heading); white-space: nowrap;
+}
+.pill-teal { background: var(--teal); color: var(--white); font-size: 14px; }
+.rush-foot { padding-top: 10px; border-top: var(--hairline); }
+/* With motion, the pills come in one after another and then the card rests. Without the script everything is simply there. */
+html.has-motion .rush-card .pill { opacity: 0; transform: translateY(6px); transition: opacity .5s var(--ease), transform .5s var(--ease); }
+html.has-motion .rush-card .ring::after { transform: scale(0); }
+html.has-motion .rush-card .shown .pill { opacity: 1; transform: none; }
+html.has-motion .rush-card .shown .ring::after { transform: scale(1); }
+
+/* ---- The journey: the track, the traveller, the stops ---- */
+.journey { position: relative; }
+.rail { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.rail .container { position: relative; height: 100%; }
+.track { position: absolute; left: 24px; top: 0; bottom: 0; width: var(--track); }
+.line-fallback { position: absolute; left: var(--line-x); top: 0; bottom: 0; width: 3px; border-radius: 3px; background: var(--teal); }
+html.has-line .line-fallback { display: none; }
+
+.traveller { position: absolute; left: 72px; top: 0; width: 248px; height: 300px; display: none; will-change: transform; }
+html.has-motion .traveller { display: block; }
+.traveller-inner { position: absolute; inset: 0; }
+.traveller img {
+  position: absolute; bottom: 0; left: 50%; height: 100%; width: auto; max-width: none;
+  transform: translateX(-50%); opacity: 0; transition: opacity .4s ease;
+}
+.traveller[data-pose="standing"] img[data-pose="standing"],
+.traveller[data-pose="receptionist"] img[data-pose="receptionist"],
+.traveller[data-pose="threequarter"] img[data-pose="threequarter"],
+.traveller[data-pose="sitting"] img[data-pose="sitting"] { opacity: 1; }
+
+/* One still per section, in the flow: shown at narrow widths, with reduced motion, and without the script. */
+.still { position: relative; width: 248px; height: 300px; margin: -24px 0 0 72px; }
+.still img { position: absolute; bottom: 0; left: 50%; height: 100%; width: auto; max-width: none; transform: translateX(-50%); }
+html.has-motion .still { display: none; }
+
+.stop-section { position: relative; padding: 96px 0; }
+.rush { background: var(--ice-teal); }
+.how { background: var(--mist); }
+.why, .questions { background: var(--off-white); }
+.book { background: var(--navy); }
+.stop-grid { display: grid; grid-template-columns: var(--track) minmax(0, 1fr); column-gap: var(--gap); align-items: start; }
+.stop-grid > .still { grid-column: 1; grid-row: 1; }
+.stop-grid > .content { grid-column: 2; grid-row: 1; }
+h2 { font: 700 48px/1.15 var(--heading); letter-spacing: -.01em; margin-bottom: 24px; }
+
+/* The rush: the vet's words */
+.quote { max-width: 26em; }
+.quote p { font: 500 28px/1.4 var(--body); color: var(--navy); margin-bottom: 20px; }
+.quote footer { font-size: 16px; font-weight: 500; color: var(--slate); }
+
+/* How it works: three steps, each a stop on the line */
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 40px; max-width: 720px; }
+.step { position: relative; display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 20px; align-items: start; }
+.step::before {
+  content: ""; position: absolute; left: calc(var(--line-x) - var(--track) - var(--gap)); top: 20px;
+  width: 16px; height: 16px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 0 6px var(--mist);
+}
+.badge {
+  width: 56px; height: 56px; border-radius: 50%; background: var(--off-white);
+  color: var(--teal); font: 700 24px/56px var(--heading); text-align: center;
+}
+.step h3 { font: 600 24px/1.3 var(--heading); margin-bottom: 8px; }
+.step p { color: var(--slate); max-width: 36em; }
+.caption { margin-top: 40px; color: var(--slate); font-size: 16px; max-width: 36em; }
+
+/* Why TelTail: three pillars as panels with hairline borders */
+.pillars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.pillar { background: var(--white); border: var(--hairline); border-top: 3px solid var(--teal); border-radius: var(--panel); padding: 28px 24px 32px; }
+.pillar h3 { font: 600 20px/1.3 var(--heading); margin-bottom: 12px; }
+.pillar p { color: var(--slate); font-size: 17px; }
+
+/* Questions: four details pairs */
+.qa { border-top: var(--hairline); max-width: 760px; }
+.qa:last-child { border-bottom: var(--hairline); }
+.qa summary {
+  list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  min-height: 24px; padding: 22px 0; font: 600 20px/1.3 var(--heading); color: var(--navy);
+}
+.qa summary::-webkit-details-marker { display: none; }
+.qa summary::after {
+  content: ""; flex: none; width: 12px; height: 12px; margin-right: 6px;
+  border-right: 2.5px solid var(--teal); border-bottom: 2.5px solid var(--teal);
+  transform: rotate(45deg) translate(-2px, -2px); transition: transform .4s var(--ease);
+}
+.qa[open] summary::after { transform: rotate(225deg) translate(-2px, -2px); }
+.qa p { margin: -4px 0 24px; color: var(--slate); max-width: 36em; }
+.qa summary:focus-visible { outline: 3px solid var(--teal); outline-offset: 4px; border-radius: 4px; }
+
+/* Book: on navy */
+.book { padding: 112px 0; }
+.book h2 { color: var(--off-white); max-width: 16em; }
+.book p { color: var(--mist); font-size: 20px; max-width: 34em; }
+.book .button { margin-top: 24px; }
+.book .note { margin-top: 40px; font-size: 16px; max-width: 40em; }
+
+/* Footer: navy, short */
+.site-footer { position: relative; z-index: 1; background: var(--navy); color: var(--mist); border-top: 1px solid rgba(226, 232, 240, .22); padding: 36px 0; }
+.footer-row { display: grid; grid-template-columns: var(--track) minmax(0, 1fr); column-gap: var(--gap); align-items: center; }
+.footer-brand { display: flex; align-items: center; gap: 12px; color: var(--off-white); font: 600 20px/1 var(--heading); }
+.footer-brand img { width: 30px; height: 30px; }
+.footer-brand p { margin-left: 16px; font: 400 16px/1 var(--body); color: var(--mist); }
+
+/* ---- 1000 and under: a narrower track ---- */
+@media (max-width: 1000px) {
+  :root { --track: 200px; --gap: 24px; --line-x: 24px; }
+  .traveller { left: 40px; width: 160px; height: 200px; }
+  .still { margin-left: 40px; width: 160px; height: 200px; }
+  h2 { font-size: 36px; }
+  .quote p { font-size: 24px; }
+  .pillars { grid-template-columns: 1fr; max-width: 620px; }
+  .nav { gap: 20px; }
+}
+
+/* ---- 900 and under: the hero stacks ---- */
+@media (max-width: 900px) {
+  .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+  h1 { font-size: 44px; }
+  h1 .br-wide { display: none; }
+}
+
+/* ---- 640 and under: no traveller; one still above each section's text; the line becomes a rule at the left edge ---- */
+@media (max-width: 640px) {
+  :root { --track: 0px; --gap: 0px; }
+  .site-header { height: 64px; }
+  .nav a { display: none; }
+  .hero { padding: 40px 0 72px; }
+  h1 { font-size: 38px; }
+  h2 { font-size: 32px; }
+  .eyebrow { font-size: 17px; }
+  .lede { font-size: 18px; }
+  .hero-cluster { width: 100%; max-width: 360px; height: 330px; }
+  .hero-loop { width: 220px; }
+  .rush-card { width: 240px; padding: 14px 14px 14px; }
+  /* The card is narrow here, so a long appointment name wraps instead of being cut ("Repeat medica..."). */
+  .rush-row .appt { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.25; }
+  .track { display: none; }
+  html.has-motion .traveller { display: none; }
+  html.has-motion .still { display: block; }
+  .stop-grid, .footer-row { grid-template-columns: 1fr; }
+  .stop-grid > .content { grid-column: 1; grid-row: 2; }
+  .still { width: 180px; height: 220px; margin: 0 0 8px -8px; }
+  .stop-section { padding: 64px 0; }
+  .book { padding: 80px 0; }
+  .quote p { font-size: 21px; }
+  .step { grid-template-columns: 44px minmax(0, 1fr); gap: 14px; }
+  .step::before { display: none; }
+  .badge { width: 44px; height: 44px; font-size: 20px; line-height: 44px; }
+  .step h3 { font-size: 20px; }
+  .footer-brand { flex-wrap: wrap; }
+  .footer-brand p { margin-left: 0; width: 100%; }
+}
+
+/* ---- Reduced motion: nothing moves; the stills and the full line carry the page ---- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+  html.has-motion .traveller { display: none; }
+  html.has-motion .still { display: block; }
+}
