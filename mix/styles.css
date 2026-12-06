@@ -1,0 +1,258 @@
+/* TelTail: the final page, "the mix". Daylight's frame (the floating pill nav, rounded cards, soft shadows), Quiet's field
+   of dots behind the hero copy and its questions on off-white. Colours and type are the owner's signed brand kit; the two
+   departures the owner asked for stay: pills, and soft shadows on floating cards.
+   Few values, so the page can be rebuilt by hand in Wix's editor: five corner radii, two box shadows, eight font sizes
+   (14, 16, 18, 20, 25, 28, 40, 64 px). The content column is 980 px wide, as Wix's is. */
+
+@font-face { font-family: 'Plus Jakarta Sans'; font-weight: 700; font-display: swap; src: url('../_shared/fonts/PlusJakartaSans-700.woff') format('woff'); }
+@font-face { font-family: 'Plus Jakarta Sans'; font-weight: 600; font-display: swap; src: url('../_shared/fonts/PlusJakartaSans-600.woff') format('woff'); }
+@font-face { font-family: 'DM Sans'; font-weight: 400; font-display: swap; src: url('../_shared/fonts/DMSans-400.woff') format('woff'); }
+@font-face { font-family: 'DM Sans'; font-weight: 500; font-display: swap; src: url('../_shared/fonts/DMSans-500.woff') format('woff'); }
+
+:root {
+  --navy: #0F2537;
+  --teal: #2E8B8B;
+  --off-white: #F7F9FA;
+  --slate: #4A5568;
+  --ice-teal: #E6F3F3;
+  --mist: #E2E8F0;
+  --white: #FFFFFF;
+  --dot: #D3E8E8;             /* the ink of the hero's dots, as the brief names it (the one colour outside the kit) */
+  --head: 'Plus Jakarta Sans', sans-serif;
+  --body: 'DM Sans', sans-serif;
+  /* Five corner radii. */
+  --r-pill: 999px;
+  --r-panel: 24px;
+  --r-card: 20px;
+  --r-tile: 14px;
+  --r-dot: 50%;
+  /* Two box shadows. Light comes from the top left: the shadow falls down and slightly to the right. */
+  --shadow-sm: -1px 1px 2px rgba(15, 37, 55, .04), 2px 10px 24px rgba(15, 37, 55, .08);
+  --shadow-md: -1px 2px 4px rgba(15, 37, 55, .04), 3px 18px 44px rgba(15, 37, 55, .09);
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 92px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--off-white); color: var(--navy); font: 400 16px/1.6 var(--body); -webkit-font-smoothing: antialiased; }
+img, video { display: block; max-width: 100%; }
+h1, h2, h3, p, ul, ol, figure, blockquote { margin: 0; }
+ul, ol { padding: 0; }
+a { color: inherit; }
+button { font: inherit; }
+:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
+.wrap { width: min(980px, 100% - 40px); margin-inline: auto; }
+
+.skip { position: absolute; left: 16px; top: -200px; z-index: 100; display: inline-flex; align-items: center; height: 44px; padding: 0 18px; background: var(--navy); color: var(--white); border-radius: var(--r-pill); font: 600 14px/1 var(--head); text-decoration: none; }
+.skip:focus { top: 16px; }
+
+/* ---------- 1. The floating pill nav ---------- */
+.band { position: sticky; top: 0; z-index: 50; height: 76px; display: flex; align-items: center; justify-content: center; padding: 0 16px; pointer-events: none; }
+.nav { pointer-events: auto; position: relative; display: flex; align-items: center; gap: 6px; height: 60px; padding: 0 8px 0 18px; background: var(--white); border-radius: var(--r-pill); box-shadow: var(--shadow-sm); }
+.nav-brand { display: inline-flex; align-items: center; gap: 10px; margin-right: 14px; color: var(--navy); font: 700 20px/1 var(--head); letter-spacing: -.01em; text-decoration: none; }
+.nav-brand img { width: 30px; height: 30px; }
+.nav-links { display: flex; align-items: center; gap: 2px; }
+.nav-links a { display: inline-flex; align-items: center; height: 40px; padding: 0 14px; border-radius: var(--r-pill); color: var(--navy); font: 500 16px/1 var(--body); text-decoration: none; white-space: nowrap; transition: background-color .2s; }
+.nav-links a:hover { background: var(--mist); }
+.nav-menu { display: none; }
+@media (min-width: 701px) { .nav-links[hidden] { display: flex; } }
+
+/* One pill for every action. Its hover is a change of colour, nothing moves. */
+.pill { display: inline-flex; align-items: center; justify-content: center; height: 44px; padding: 0 22px; border-radius: var(--r-pill); background: var(--teal); color: var(--white); font: 700 20px/1 var(--head); text-decoration: none; white-space: nowrap; box-shadow: var(--shadow-sm); transition: background-color .2s, color .2s; }
+.pill:hover { background: var(--navy); }
+.pill-navy:hover { background: var(--white); color: var(--navy); }
+.pill:focus-visible { outline-offset: 4px; }
+.pill-nav { margin-left: 8px; }
+
+/* ---------- 2. The hero and the proof panel: one band, Quiet's field of dots behind both ---------- */
+/* The canvas covers the hero and the proof panel together; the white panel lies on it like a card on dotted paper. Over its
+   last 180 px the canvas is masked from opaque to transparent, so the dots fade out and no line marks where they stop. */
+.top { position: relative; isolation: isolate; background: var(--off-white); }
+.hero-field { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 180px), transparent 100%); mask-image: linear-gradient(to bottom, #000 calc(100% - 180px), transparent 100%); }
+.hero { position: relative; padding: 52px 0 48px; }
+.hero-copy { position: relative; }
+.eyebrow { margin-bottom: 18px; color: var(--teal); font: 700 20px/1.3 var(--head); letter-spacing: .005em; }
+h1 { color: var(--navy); font: 700 clamp(40px, 7.2vw, 64px)/1.06 var(--head); letter-spacing: -.025em; }
+.chip { position: relative; display: inline-block; width: .9em; height: .9em; margin: 0 .07em; border-radius: var(--r-tile); background: var(--white); box-shadow: var(--shadow-sm); overflow: hidden; vertical-align: -.12em; }
+/* The chip's picture is head-chip.webp, a square crop of the sitting beagle's whole head made for this page: the crown
+   sits about 6 per cent of the tile's height below its top edge at every size, so no part of the head is cut off. */
+.chip img { width: 100%; height: 100%; object-fit: cover; }
+.lede { margin-top: 26px; max-width: 600px; color: var(--slate); font-size: 20px; line-height: 1.55; }
+.cta { margin-top: 34px; display: flex; align-items: center; flex-wrap: wrap; gap: 16px 22px; }
+.pill-hero { height: 56px; padding: 0 30px; }
+.cta-note { color: var(--navy); font: 500 16px/1.4 var(--body); }
+@media (max-width: 640px) { .br-wide { display: none; } }
+
+/* ---------- 3. The proof panel ---------- */
+.sec-proof { padding-bottom: 96px; }
+.proof { display: grid; grid-template-columns: 1fr 250px; gap: 24px; align-items: end; padding: 22px 32px 28px; background: var(--white); border-radius: var(--r-panel); box-shadow: var(--shadow-md); }
+.proof-head { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; color: var(--slate); font: 600 14px/1 var(--head); letter-spacing: .04em; }
+.proof-head i { width: 8px; height: 8px; border-radius: var(--r-dot); background: var(--teal); }
+.lines { list-style: none; }
+.line { display: grid; grid-template-columns: 40px 1fr auto; align-items: center; gap: 14px; min-height: 62px; border-top: 1px solid var(--mist); }
+.line:first-child { border-top: 0; }
+.line-ic { display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--r-tile); background: var(--ice-teal); }
+.line-ic img { width: 22px; height: 22px; }
+.line-name { color: var(--navy); font: 600 16px/1 var(--head); }
+.line-state { display: grid; justify-items: end; }
+.state { grid-area: 1 / 1; display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 14px; border-radius: var(--r-pill); font: 500 14px/1 var(--body); transition: opacity .4s var(--ease); }
+.state-ring { background: var(--mist); color: var(--slate); opacity: 0; }
+.state-ring i { width: 8px; height: 8px; border-radius: var(--r-dot); background: var(--teal); }
+.state-done { background: var(--ice-teal); color: var(--navy); font: 600 14px/1 var(--head); }
+.state-done img { width: 18px; height: 18px; }
+/* Rest is the default: the script off, or reduced motion, shows every line resolved. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .line:not(.resolved) .state-ring { opacity: 1; }
+  .js .line:not(.resolved) .state-done { opacity: 0; }
+}
+.proof-dog { justify-self: end; }
+.proof-lines { align-self: center; }
+.dog { height: auto; }
+.proof-dog .dog { width: 230px; }
+
+/* ---------- 4. The 8:30 rush ---------- */
+.sec-rush { padding-bottom: 96px; }
+.rush { display: grid; grid-template-columns: 1fr 230px; gap: 40px; align-items: end; }
+.rush-card { padding: 44px 48px; background: var(--ice-teal); border-radius: var(--r-panel); box-shadow: var(--shadow-md); }
+.rush-card h2 { font: 600 28px/1.2 var(--head); letter-spacing: -.02em; }
+.quote { margin-top: 18px; color: var(--navy); font-size: 20px; line-height: 1.5; }
+.rush-card figcaption { margin-top: 18px; color: var(--slate); font: 500 14px/1.4 var(--body); }
+.rush-dog { justify-self: end; }
+.rush-dog img { width: 220px; height: auto; }
+
+/* ---------- 5. How it works: three cards, and the beagle peeking over the third ---------- */
+.sec-how { padding-bottom: 96px; }
+.sec-head { max-width: 660px; margin-bottom: 36px; }
+.sec-head h2, .q-col h2, .sec-book h2 { font: 600 40px/1.15 var(--head); letter-spacing: -.025em; text-wrap: balance; }
+.sec-lede { margin-top: 14px; color: var(--slate); font-size: 18px; line-height: 1.55; }
+/* The row stands 108 px under the heading, so the headset's top (72 px above the card) stays below the heading. */
+.sec-how .sec-head { margin-bottom: 108px; }
+.card { padding: 26px 24px; background: var(--white); border-radius: var(--r-card); box-shadow: var(--shadow-md); }
+.steps { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.ic { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 20px; border-radius: var(--r-tile); background: var(--ice-teal); }
+.ic img { width: 26px; height: 26px; }
+.card h3 { color: var(--navy); font: 600 20px/1.3 var(--head); letter-spacing: -.01em; }
+.card p { margin-top: 10px; color: var(--slate); font-size: 16px; line-height: 1.6; }
+/* The third step: the receptionist loop (600 x 816) stands behind the card. The card is in front: its top edge passes just
+   under the nose (frame row 304), so the headset's band and earpieces, the crown, both ears, both eyes and the nose show
+   above it, and the mouth and all below are hidden. The video is 192 px wide (the head 125 px, about 0.4 of the card) and its
+   right edge is 35 px inside the card's, so the head's centre is 60 per cent across the card and the right ear ends 55 px
+   inside its right edge: the whole box stays over the card, inside the content column and off the neighbour. The card's
+   shadow is cut at its top edge, so none of it falls across the head. */
+.step-peek { position: relative; z-index: 0; }
+.peek-dog { position: absolute; z-index: 0; top: -97px; right: 35px; width: 192px; height: auto; pointer-events: none; }
+.step-peek .card { position: relative; z-index: 1; height: 100%; clip-path: inset(0 -70px -70px -70px); }
+
+/* ---------- 6. Why TelTail ---------- */
+.sec-why { padding: 96px 0; background: var(--mist); }
+.pillars { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.pillars .ic { width: 40px; height: 40px; margin-bottom: 16px; }
+.pillars .ic img { width: 22px; height: 22px; }
+.why-close { max-width: 660px; margin-top: 32px; color: var(--slate); font-size: 18px; line-height: 1.55; }
+
+/* ---------- 7. Questions: Quiet's rows on off-white, the sitting beagle at the left ---------- */
+.sec-q { padding: 96px 0; background: var(--off-white); }
+.q-row { display: grid; grid-template-columns: 240px minmax(0, 1fr); column-gap: 48px; align-items: end; }
+.q-dog img { width: 240px; height: auto; }
+.q-col h2 { margin-bottom: 36px; }
+.q { border-top: 1px solid var(--mist); }
+.q:last-child { border-bottom: 1px solid var(--mist); }
+.q summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 0; color: var(--navy); font: 600 18px/1.35 var(--head); letter-spacing: -.01em; list-style: none; cursor: pointer; }
+.q summary::-webkit-details-marker { display: none; }
+.q-icon { flex: none; width: 20px; height: 20px; fill: none; stroke: var(--teal); stroke-width: 2; stroke-linecap: round; transition: transform .3s var(--ease); }
+.q[open] .q-icon { transform: rotate(45deg); }
+.a { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .3s var(--ease); }
+.a-in { min-height: 0; overflow: hidden; }
+.a-in p { max-width: 660px; padding: 0 48px 22px 0; color: var(--slate); font-size: 16px; line-height: 1.6; }
+.q[open] .a { grid-template-rows: 1fr; }
+
+/* ---------- 8. Book ---------- */
+.sec-book { padding: 88px 0; background: var(--teal); color: var(--white); }
+.book-row { display: grid; grid-template-columns: 1fr 240px; gap: 48px; align-items: end; }
+.sec-book h2 { max-width: 660px; color: var(--white); }
+.book-line { margin-top: 18px; color: var(--white); font-size: 25px; line-height: 1.4; }
+.book-line:first-of-type { margin-top: 26px; }
+.pill-navy { margin-top: 34px; height: 56px; padding: 0 30px; background: var(--navy); }
+.sec-book :focus-visible { outline-color: var(--white); }
+.book-dog { justify-self: end; }
+.book-dog .dog { width: 230px; }
+
+/* ---------- 9. The footer ---------- */
+.footer { padding: 56px 0 48px; background: var(--navy); }
+.foot-row { display: flex; align-items: center; justify-content: space-between; gap: 32px; }
+.foot-brand { display: flex; align-items: center; flex-wrap: wrap; gap: 20px; }
+.foot-pill { display: inline-flex; align-items: center; height: 56px; padding: 0 20px; background: var(--white); border-radius: var(--r-pill); }
+.foot-pill img { width: 132px; height: auto; }
+.foot-brand p { color: var(--mist); font-size: 16px; }
+.footer :focus-visible { outline-color: var(--mist); }
+
+/* ---------- Reveals on scroll: a fade with a 12 px rise, once ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .js .reveal { opacity: 0; transform: translateY(12px); transition: opacity .65s var(--ease), transform .65s var(--ease); }
+  .js .reveal.in { opacity: 1; transform: none; }
+}
+
+/* ---------- Narrow widths: the 980 px column is whole from 1020 px up; below it the rows stack ---------- */
+@media (max-width: 1019px) {
+  .sec-how .sec-head { margin-bottom: 36px; }
+  .steps { grid-template-columns: 1fr; }
+  /* Stacked cards: room above the third card for the head, so nothing of it is covered by the card above. */
+  .step-peek { margin-top: 136px; }
+}
+@media (max-width: 900px) {
+  .rush, .q-row, .book-row { grid-template-columns: 1fr; }
+  .proof { grid-template-columns: 1fr 170px; }
+  .proof-dog .dog { width: 170px; }
+  .pillars { grid-template-columns: 1fr; }
+  .proof-dog, .rush-dog, .book-dog { justify-self: end; }
+  .q-row { row-gap: 32px; }
+  .q-dog { order: 2; justify-self: start; }
+  .q-dog img { width: 180px; }
+}
+@media (max-width: 700px) {
+  .wrap { width: calc(100% - 32px); }
+  .band { padding: 0 16px; }
+  .nav { width: 100%; gap: 4px; padding: 0 6px 0 14px; }
+  .nav-brand { margin-right: auto; gap: 8px; font-size: 16px; }
+  .nav-brand img { width: 28px; height: 28px; }
+  .nav-menu { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: var(--r-pill); background: var(--ice-teal); cursor: pointer; }
+  .nav-menu-icon { position: relative; width: 18px; height: 12px; }
+  .nav-menu-icon::before, .nav-menu-icon::after { content: ""; position: absolute; left: 0; width: 18px; height: 2px; border-radius: var(--r-pill); background: var(--navy); transition: transform .25s var(--ease), top .25s var(--ease); }
+  .nav-menu-icon::before { top: 0; }
+  .nav-menu-icon::after { top: 10px; }
+  .nav-menu[aria-expanded="true"] .nav-menu-icon::before { top: 5px; transform: rotate(45deg); }
+  .nav-menu[aria-expanded="true"] .nav-menu-icon::after { top: 5px; transform: rotate(-45deg); }
+  .nav-links { position: absolute; top: calc(100% + 8px); right: 0; flex-direction: column; align-items: stretch; gap: 2px; min-width: 220px; padding: 8px; background: var(--white); border-radius: var(--r-card); box-shadow: var(--shadow-md); }
+  .nav-links a { height: 46px; padding: 0 16px; border-radius: var(--r-tile); font-size: 16px; }
+  .nav-links[hidden] { display: none; }
+  .pill-nav { margin-left: 2px; padding: 0 18px; }
+  html:not(.js) .band { position: static; height: auto; padding: 8px 16px; }
+  html:not(.js) .nav { flex-wrap: wrap; height: auto; padding: 10px 6px; border-radius: var(--r-panel); }
+  html:not(.js) .nav-links { position: static; flex-direction: row; flex-wrap: wrap; order: 5; width: 100%; padding: 8px 8px 0; box-shadow: none; }
+}
+@media (max-width: 360px) {
+  .nav { padding-left: 12px; }
+  .pill-nav { padding: 0 14px; }
+}
+@media (max-width: 640px) {
+  .hero { padding: 40px 0 36px; }
+  h1 { text-wrap: balance; } /* four short lines of even length on a phone, no orphan */
+  .lede { font-size: 18px; }
+  .proof { grid-template-columns: 1fr; padding: 18px 18px 20px; }
+  .line { gap: 10px; }
+  .proof-dog .dog { width: 150px; }
+  .rush-card { padding: 30px 24px; }
+  .quote { font-size: 18px; }
+  .rush-dog img, .book-dog .dog { width: 150px; }
+  .card { padding: 24px 22px; }
+  .sec-head h2, .q-col h2, .sec-book h2 { font-size: 28px; }
+  .q-dog img { width: 150px; }
+  .sec-why, .sec-q { padding: 64px 0; }
+  .sec-book { padding: 64px 0; }
+  .foot-row { flex-direction: column; align-items: flex-start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .pill, .state, .nav-links a, .nav-menu-icon::before, .nav-menu-icon::after, .q-icon, .a { transition: none; }
+}
